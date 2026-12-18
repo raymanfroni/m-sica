@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Música da Mesa (fundo)</title>
+</head>
+<body>
+  <script src="obr-sdk.js"></script>
+  <script>
+    /* O navegador só deixa tocar som num iframe em que a pessoa clicou.
+       Este iframe de fundo é invisível, então ninguém consegue clicar nele.
+       Por isso ele só abre uma barrinha fixa no canto (player.html), onde o
+       player do YouTube roda e onde fica o botão "Ativar som". */
+    const PLAYER_ID = "com.raymanfroni.musica/player";
+    const W = 260, H = 52;
+
+    OBR.onReady(async () => {
+      const height = await OBR.viewport.getHeight();
+      await OBR.popover.open({
+        id: PLAYER_ID,
+        url: new URL("player.html", location.href).href,
+        width: W,
+        height: H,
+        anchorReference: "POSITION",
+        anchorPosition: { left: 80, top: height - 12 },
+        anchorOrigin: { horizontal: "LEFT", vertical: "BOTTOM" },
+        transformOrigin: { horizontal: "LEFT", vertical: "BOTTOM" },
+        disableClickAway: true, // não fecha ao clicar no mapa (fechar = parar a música)
+        hidePaper: true,
+      });
+    });
+  </script>
+</body>
+</html>
